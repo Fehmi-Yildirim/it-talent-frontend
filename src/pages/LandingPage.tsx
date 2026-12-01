@@ -19,6 +19,7 @@ function LandingPage() {
   const locale: ContentLocale = language === 'en' ? 'en' : 'nl'
 
   const [loadingRole, setLoadingRole] = useState<DemoLoginRole | null>(null)
+  const [showDemoLoadingOverlay, setShowDemoLoadingOverlay] = useState(false)
   const [demoLoginError, setDemoLoginError] = useState(false)
   const [cmsPage, setCmsPage] = useState<PublicContentPage | null>(null)
 
@@ -46,7 +47,12 @@ function LandingPage() {
 
   const handleDemoLogin = async (role: DemoLoginRole) => {
     setLoadingRole(role)
+    setShowDemoLoadingOverlay(false)
     setDemoLoginError(false)
+
+    const overlayTimeout = window.setTimeout(() => {
+      setShowDemoLoadingOverlay(true)
+    }, 500)
 
     try {
       await demoLogin(role)
@@ -54,7 +60,9 @@ function LandingPage() {
     } catch {
       setDemoLoginError(true)
     } finally {
+      window.clearTimeout(overlayTimeout)
       setLoadingRole(null)
+      setShowDemoLoadingOverlay(false)
     }
   }
 
@@ -176,7 +184,7 @@ function LandingPage() {
         </p>
       )}
 
-      {loadingRole !== null && (
+      {showDemoLoadingOverlay && loadingRole !== null && (
         <div
           className="demo-loading-overlay"
           role="status"
