@@ -121,8 +121,13 @@ export async function deleteContentPage(id: string): Promise<void> {
 export async function getPublicContentPage(
     slug: string,
     locale: ContentLocale,
+    options?: { trackLoading?: boolean },
 ): Promise<PublicContentPage> {
-    return apiClient.get<PublicContentPage>(
-        `/content/${encodeURIComponent(slug)}/${locale}`,
-    )
+    const endpoint = `/content/${encodeURIComponent(slug)}/${locale}`
+
+    if (options?.trackLoading === false) {
+        return apiClient.getQuietly<PublicContentPage>(endpoint)
+    }
+
+    return apiClient.get<PublicContentPage>(endpoint)
 }

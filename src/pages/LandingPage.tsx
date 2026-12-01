@@ -27,7 +27,7 @@ function LandingPage() {
 
     setCmsPage(null)
 
-    getPublicContentPage('home', locale)
+    getPublicContentPage('home', locale, { trackLoading: false })
       .then((page) => {
         if (!cancelled) {
           setCmsPage(page)
