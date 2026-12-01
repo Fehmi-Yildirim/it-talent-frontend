@@ -21,25 +21,6 @@
    PAGE HEADER
    ========================================= */
 
-.admin-content-page .admin-content-header {
-    margin-bottom: 1.5rem;
-}
-
-.admin-content-page .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-primary);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.admin-content-page .back-link:hover {
-    color: var(--color-primary-dark);
-    text-decoration: underline;
-}
-
 .admin-content-page>h1 {
     margin: 0 0 0.5rem;
     font-size: clamp(1.8rem, 3vw, 2.4rem);
@@ -119,14 +100,10 @@
 
 .admin-content-page form {
     display: flex;
-    align-items: flex-end;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 1rem;
 }
-
-/* =========================================
-   FORM FIELDS
-   ========================================= */
 
 .admin-content-field {
     display: flex;
@@ -134,7 +111,7 @@
     flex-direction: column;
     gap: 0.5rem;
     min-width: 0;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
 }
 
 .admin-content-page label {
@@ -183,63 +160,49 @@
 }
 
 /* =========================================
-   CREATE AND EDIT FORM LAYOUT
+   EDITOR FORM
    ========================================= */
 
-.admin-content-create form,
-.admin-content-editor-section form {
+.admin-content-editor-section .admin-content-drawer-form {
     display: flex;
-    flex-direction: row;
-    align-items: flex-end;
     flex-wrap: wrap;
-    gap: 1rem;
+    align-items: flex-start;
+    gap: 1.25rem;
 }
 
-.admin-content-create form .admin-content-field,
-.admin-content-editor-section form .admin-content-field {
+.admin-content-editor-section .admin-content-field {
     flex: 1 1 300px;
-    min-width: 0;
-    margin-bottom: 0;
 }
 
-/* Content language */
+/* Locale */
 
-.admin-content-create form .admin-content-field:has(#content-locale),
-.admin-content-editor-section form .admin-content-field:has(#content-locale) {
-    flex: 0 0 180px;
-    width: 180px;
-    max-width: 180px;
-}
-
-.admin-content-create #content-locale,
-.admin-content-editor-section #content-locale {
-    width: 100%;
-    max-width: 180px;
+.admin-content-editor-section .admin-content-field:has(#content-locale) {
+    flex: 0 0 160px;
 }
 
 /* Title */
 
-.admin-content-create form .admin-content-field:has(#content-page-title),
-.admin-content-editor-section form .admin-content-field:has(#content-title) {
+.admin-content-editor-section .admin-content-field:has(#content-title) {
     flex: 1 1 300px;
-    width: auto;
-    max-width: none;
+    min-width: 0;
 }
 
-.admin-content-create #content-page-title,
-.admin-content-editor-section #content-title {
+/* Status */
+
+.admin-content-editor-section .admin-content-field:has(#content-status) {
+    flex: 0 1 120px;
+}
+
+.admin-content-editor-section #content-status {
     width: 100%;
-    max-width: none;
 }
 
 /* Rich text editor */
 
-.admin-content-create form .admin-content-rich-editor,
-.admin-content-editor-section form .admin-content-rich-editor {
+.admin-content-editor-section .admin-content-rich-editor {
     flex: 1 1 100%;
     width: 100%;
     min-width: 0;
-    margin-bottom: 0;
 }
 
 .admin-content-rich-editor .cms-editor {
@@ -248,35 +211,11 @@
     min-height: 240px;
 }
 
-/* Form buttons */
-
-.admin-content-create form .btn,
-.admin-content-editor-section form .btn {
-    flex: 0 0 auto;
-    align-self: flex-start;
-    min-height: 44px;
-    margin-bottom: 0;
-    white-space: nowrap;
-}
-
 /* =========================================
-   EDITOR SECTION
+   EDITOR ACTIONS
    ========================================= */
 
-.admin-content-editor-section {
-    scroll-margin-top: 2rem;
-}
-
-.admin-content-editor-section>div {
-    margin-bottom: 1.25rem;
-}
-
-/* =========================================
-   CREATE AND EDIT ACTIONS
-   ========================================= */
-
-.admin-content-create form .admin-content-actions,
-.admin-content-editor-section form .admin-content-actions {
+.admin-content-editor-section .admin-content-actions {
     display: flex;
     flex: 1 1 100%;
     width: 100%;
@@ -284,7 +223,13 @@
     align-items: center;
     justify-content: flex-end;
     gap: 0.75rem;
-    margin-top: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.admin-content-editor-section .admin-content-actions .btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
 }
 
 /* =========================================
@@ -343,7 +288,7 @@
 }
 
 /* =========================================
-   CONTENT PAGES TABLE
+   CONTENT TABLE
    ========================================= */
 
 .admin-content-table-wrapper {
@@ -456,20 +401,10 @@
    TABLE ACTIONS
    ========================================= */
 
-.admin-content-table-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
 .admin-content-actions-cell {
     position: relative;
     overflow: visible;
     white-space: nowrap;
-}
-
-.admin-content-table tbody tr:last-child {
-    position: relative;
 }
 
 .admin-content-actions-cell>* {
@@ -501,6 +436,27 @@
     background: #effaf1;
     color: #246b36;
 }
+
+
+/* =========================================
+   FORM FIELD VALIDATION
+   ========================================= */
+
+.admin-content-field .form-control--invalid {
+    border-color: var(--color-danger);
+}
+
+.admin-content-field .form-control--invalid:focus {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
+.admin-content-field .form-field-error {
+    color: var(--color-danger);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
 
 /* =========================================
    EMPTY STATE
@@ -556,75 +512,6 @@
         margin-bottom: 1.25rem;
     }
 
-    .admin-content-page form {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    /* Create and edit forms */
-
-    .admin-content-create form,
-    .admin-content-editor-section form {
-        align-items: stretch;
-        flex-direction: column;
-        flex-wrap: nowrap;
-    }
-
-    .admin-content-create form .admin-content-field,
-    .admin-content-editor-section form .admin-content-field,
-    .admin-content-create form .admin-content-field:has(#content-locale),
-    .admin-content-editor-section form .admin-content-field:has(#content-locale),
-    .admin-content-create form .admin-content-field:has(#content-page-title),
-    .admin-content-editor-section form .admin-content-field:has(#content-title) {
-        flex: 1 1 100%;
-        width: 100%;
-        max-width: none;
-    }
-
-    .admin-content-create #content-locale,
-    .admin-content-editor-section #content-locale,
-    .admin-content-create #content-page-title,
-    .admin-content-editor-section #content-title {
-        width: 100%;
-        max-width: none;
-    }
-
-    .admin-content-create form .btn,
-    .admin-content-editor-section form .btn {
-        width: 100%;
-    }
-
-    /* Create and edit actions */
-
-    .admin-content-create .admin-content-actions,
-    .admin-content-editor-section .admin-content-actions {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .admin-content-create .admin-content-actions .btn,
-    .admin-content-editor-section .admin-content-actions .btn {
-        width: 100%;
-    }
-
-    /* Tables */
-
-    .admin-content-table {
-        min-width: 520px;
-    }
-
-    /* Table buttons */
-
-    .admin-content-table-actions {
-        flex-direction: column;
-    }
-
-    .admin-content-table-actions .btn {
-        width: 100%;
-    }
-
-    /* Section header */
-
     .admin-content-section-header {
         align-items: stretch;
         flex-direction: column;
@@ -632,6 +519,34 @@
 
     .admin-content-section-header .btn {
         width: 100%;
+    }
+
+    .admin-content-editor-section .admin-content-drawer-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-content-editor-section .admin-content-field,
+    .admin-content-editor-section .admin-content-field:has(#content-status) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .admin-content-editor-section #content-locale {
+        max-width: none;
+    }
+
+    .admin-content-editor-section .admin-content-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-content-editor-section .admin-content-actions .btn {
+        width: 100%;
+    }
+
+    .admin-content-table {
+        min-width: 520px;
     }
 }
 
@@ -646,5 +561,81 @@
     .admin-content-page *::after {
         scroll-behavior: auto !important;
         transition: none !important;
+    }
+}
+
+/* =========================================
+   NEW CONTENT FORM
+   ========================================= */
+
+.admin-content-create form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.admin-content-create form .admin-content-field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Locale */
+.admin-content-create form .admin-content-field:has(#content-locale) {
+    flex: 0 0 180px;
+}
+
+/* Title: fill remaining space */
+.admin-content-create form .admin-content-field:has(#content-page-title) {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.admin-content-create #content-page-title {
+    width: 100%;
+}
+
+/* Rich text editor */
+.admin-content-create form .admin-content-rich-editor {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-content-create .cms-editor {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Actions */
+.admin-content-create form .admin-content-actions {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .admin-content-create form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-content-create form .admin-content-field,
+    .admin-content-create form .admin-content-field:has(#content-locale),
+    .admin-content-create form .admin-content-field:has(#content-page-title) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .admin-content-create form .admin-content-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-content-create form .admin-content-actions .btn {
+        width: 100%;
     }
 }

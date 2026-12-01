@@ -5,6 +5,7 @@ import type { DemoLoginRole } from '../types/auth'
 import { useTranslation } from '../i18n/useTranslation'
 import {
   getPublicContentPage,
+  type ContentLocale,
   type PublicContentPage,
 } from '../features/admin/content.api'
 import { PublicCmsContent } from '../components/PublicCmsContent'
@@ -15,6 +16,8 @@ function LandingPage() {
   const { isAuthenticated, demoLogin } = useAuth()
   const navigate = useNavigate()
 
+  const locale: ContentLocale = language === 'en' ? 'en' : 'nl'
+
   const [loadingRole, setLoadingRole] = useState<DemoLoginRole | null>(null)
   const [demoLoginError, setDemoLoginError] = useState(false)
   const [cmsPage, setCmsPage] = useState<PublicContentPage | null>(null)
@@ -24,7 +27,7 @@ function LandingPage() {
 
     setCmsPage(null)
 
-    getPublicContentPage('home', language)
+    getPublicContentPage('home', locale)
       .then((page) => {
         if (!cancelled) {
           setCmsPage(page)
@@ -39,7 +42,7 @@ function LandingPage() {
     return () => {
       cancelled = true
     }
-  }, [language])
+  }, [locale])
 
   const handleDemoLogin = async (role: DemoLoginRole) => {
     setLoadingRole(role)
@@ -64,7 +67,7 @@ function LandingPage() {
           </span>
 
           <h1>
-            {cmsPage?.publishedTitle ?? t('landing.title')}
+            {cmsPage?.title ?? t('landing.title')}
           </h1>
 
           {!cmsPage && (
@@ -96,7 +99,7 @@ function LandingPage() {
       </section>
 
       {cmsPage && (
-        <PublicCmsContent content={cmsPage.publishedContent} />
+        <PublicCmsContent content={cmsPage.content} />
       )}
 
       <section className="landing-audience">
@@ -220,9 +223,11 @@ function LandingPage() {
                 ),
               )}
             </div>
+
             <div className="demo-loading-progress">
               <span />
             </div>
+
             <p className="demo-loading-role">
               {t('landing.demoStartup.account')}:{' '}
               {t(

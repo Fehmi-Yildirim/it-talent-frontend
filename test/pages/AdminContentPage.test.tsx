@@ -2,15 +2,14 @@ import '@testing-library/jest-dom/vitest'
 import { render, screen, waitFor, within } from '../test-utils'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import AdminContentEditPage from '../../src/features/admin/content/AdminContentEditPage'
 import type { JSONContent } from '@tiptap/core'
 import AdminContentPage from '../../src/features/admin/content/AdminContentPage'
 import {
     getContentPages,
     getContentPage,
     updateContentTranslation,
-    publishContentTranslation,
-    unpublishContentTranslation,
     deleteContentTranslation,
     deleteContentPage,
     type ContentPage,
@@ -21,8 +20,6 @@ vi.mock('../../src/features/admin/content.api', () => ({
     getContentPages: vi.fn(),
     getContentPage: vi.fn(),
     updateContentTranslation: vi.fn(),
-    publishContentTranslation: vi.fn(),
-    unpublishContentTranslation: vi.fn(),
     deleteContentTranslation: vi.fn(),
     deleteContentPage: vi.fn(),
 }))
@@ -126,8 +123,6 @@ vi.mock('../../src/features/admin/content/CmsRichTextEditor', () => ({
 const mockedGetContentPages = vi.mocked(getContentPages)
 const mockedGetContentPage = vi.mocked(getContentPage)
 const mockedUpdateContentTranslation = vi.mocked(updateContentTranslation)
-const mockedPublishContentTranslation = vi.mocked(publishContentTranslation)
-const mockedUnpublishContentTranslation = vi.mocked(unpublishContentTranslation)
 const mockedDeleteContentTranslation = vi.mocked(deleteContentTranslation)
 const mockedDeleteContentPage = vi.mocked(deleteContentPage)
 
@@ -150,11 +145,9 @@ function createTranslation(
         pageId: 'page-1',
         locale,
         slug: locale === 'en' ? 'about-us' : 'over-ons',
-        draftTitle: locale === 'en' ? 'About us' : 'Over ons',
-        draftContent: content,
-        publishedTitle: null,
-        publishedContent: null,
-        isPublished: false,
+        title: locale === 'en' ? 'About us' : 'Over ons',
+        content,
+        status: 'DRAFT',
         publishedAt: null,
         updatedAt: '2026-01-01T00:00:00.000Z',
         ...overrides,
@@ -176,8 +169,17 @@ const page = createPage()
 
 function renderAdminContentPage() {
     return render(
-        <MemoryRouter>
-            <AdminContentPage />
+        <MemoryRouter initialEntries={['/admin/content']}>
+            <Routes>
+                <Route
+                    path="/admin/content"
+                    element={<AdminContentPage />}
+                />
+                <Route
+                    path="/admin/content/:pageId/edit"
+                    element={<AdminContentEditPage />}
+                />
+            </Routes>
         </MemoryRouter>,
     )
 }
@@ -187,7 +189,24 @@ async function openEditor(user: ReturnType<typeof userEvent.setup>) {
         screen.getByRole('button', { name: /edit/i }),
     )
 
-    await screen.findByRole('heading', { name: /edit page/i })
+    await screen.findByRole('heading', {
+        level: 1,
+        name: /edit page/i,
+    })
+}
+
+async function changeStatus(
+    user: ReturnType<typeof userEvent.setup>,
+    status: string,
+) {
+    await user.selectOptions(
+        screen.getByRole('combobox', { name: /status/i }),
+        status,
+    )
+
+    await user.click(
+        screen.getByRole('button', { name: /save changes/i }),
+    )
 }
 
 describe('AdminContentPage', () => {
@@ -197,17 +216,6 @@ describe('AdminContentPage', () => {
         mockedGetContentPages.mockResolvedValue([page])
         mockedGetContentPage.mockResolvedValue(page)
         mockedUpdateContentTranslation.mockResolvedValue(
-            createTranslation('en'),
-        )
-        mockedPublishContentTranslation.mockResolvedValue(
-            createTranslation('en', {
-                isPublished: true,
-                publishedTitle: 'About us',
-                publishedContent: content,
-                publishedAt: '2026-01-02T00:00:00.000Z',
-            }),
-        )
-        mockedUnpublishContentTranslation.mockResolvedValue(
             createTranslation('en'),
         )
         mockedDeleteContentTranslation.mockResolvedValue(undefined)
@@ -279,15 +287,16 @@ describe('AdminContentPage', () => {
         await user.clear(screen.getByLabelText(/title/i))
         await user.type(screen.getByLabelText(/title/i), 'Updated title')
 
-        await user.click(screen.getByRole('button', { name: /save changes/i }))
+        await user.click(screen.getByRole('button', { name: /save/i }))
 
         await waitFor(() => {
             expect(mockedUpdateContentTranslation).toHaveBeenCalledWith(
                 'page-1',
                 'en',
                 {
-                    draftTitle: 'Updated title',
-                    draftContent: content,
+                    title: 'Updated title',
+                    content,
+                    status: 'DRAFT',
                 },
             )
         })
@@ -306,35 +315,39 @@ describe('AdminContentPage', () => {
         await screen.findByText('About us')
         await openEditor(user)
 
-        await user.click(screen.getByRole('button', { name: /save changes/i }))
+        await user.click(screen.getByRole('button', { name: /save/i }))
 
         expect(await screen.findByRole('alert')).toBeInTheDocument()
     })
 
-    it('publishes the selected translation after saving it', async () => {
+    it('changes the translation status to PUBLISHED after saving it', async () => {
         const user = userEvent.setup()
         renderAdminContentPage()
 
         await screen.findByText('About us')
         await openEditor(user)
 
-        await user.click(screen.getByRole('button', { name: /^publish$/i }))
+        await changeStatus(user, 'PUBLISHED')
 
         await waitFor(() => {
-            expect(mockedUpdateContentTranslation).toHaveBeenCalled()
-            expect(mockedPublishContentTranslation).toHaveBeenCalledWith(
+            expect(mockedUpdateContentTranslation).toHaveBeenCalledWith(
                 'page-1',
                 'en',
+                {
+                    title: 'About us',
+                    content,
+                    status: 'PUBLISHED',
+                },
             )
         })
+
+        expect(mockedUpdateContentTranslation).toHaveBeenCalledOnce()
     })
 
-    it('unpublishes a published translation', async () => {
+    it('changes a published translation back to DRAFT', async () => {
         const publishedPage = createPage([
             createTranslation('en', {
-                isPublished: true,
-                publishedTitle: 'About us',
-                publishedContent: content,
+                status: 'PUBLISHED',
                 publishedAt: '2026-01-02T00:00:00.000Z',
             }),
         ])
@@ -348,16 +361,69 @@ describe('AdminContentPage', () => {
         await screen.findByText('About us')
         await openEditor(user)
 
-        await user.click(
-            screen.getByRole('button', { name: /^unpublish$/i }),
-        )
+        await changeStatus(user, 'DRAFT')
 
         await waitFor(() => {
-            expect(mockedUnpublishContentTranslation).toHaveBeenCalledWith(
+            expect(mockedUpdateContentTranslation).toHaveBeenCalledWith(
                 'page-1',
                 'en',
+                {
+                    title: 'About us',
+                    content,
+                    status: 'DRAFT',
+                },
             )
         })
+
+        expect(mockedUpdateContentTranslation).toHaveBeenCalledOnce()
+    })
+
+    it('allows changing a translation to PRIVATE', async () => {
+        const user = userEvent.setup()
+        renderAdminContentPage()
+
+        await screen.findByText('About us')
+        await openEditor(user)
+
+        await changeStatus(user, 'PRIVATE')
+
+        await waitFor(() => {
+            expect(mockedUpdateContentTranslation).toHaveBeenCalledWith(
+                'page-1',
+                'en',
+                {
+                    title: 'About us',
+                    content,
+                    status: 'PRIVATE',
+                },
+            )
+        })
+
+        expect(mockedUpdateContentTranslation).toHaveBeenCalledOnce()
+    })
+
+    it('allows changing a translation to ARCHIVED', async () => {
+        const user = userEvent.setup()
+        renderAdminContentPage()
+
+        await screen.findByText('About us')
+        await openEditor(user)
+
+        await changeStatus(user, 'ARCHIVED')
+
+        await waitFor(() => {
+            expect(mockedUpdateContentTranslation).toHaveBeenCalledWith(
+                'page-1',
+                'en',
+                {
+                    title: 'About us',
+                    content,
+                    status: 'ARCHIVED',
+                },
+            )
+        })
+
+        expect(mockedUpdateContentTranslation).toHaveBeenCalledOnce()
     })
 
     it('closes the editor when cancel is clicked', async () => {
@@ -367,10 +433,15 @@ describe('AdminContentPage', () => {
         await screen.findByText('About us')
         await openEditor(user)
 
-        await user.click(screen.getByRole('button', { name: /cancel/i }))
+        await user.click(
+            screen.getAllByRole('link', { name: /cancel/i })[0],
+        )
 
         expect(
-            screen.queryByRole('heading', { name: /edit page/i }),
+            screen.queryByRole('heading', {
+                level: 1,
+                name: /edit page/i,
+            }),
         ).not.toBeInTheDocument()
     })
 
