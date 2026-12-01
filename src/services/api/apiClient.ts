@@ -8,14 +8,16 @@ async function request<T>(
   endpoint: string,
   options?: RequestInit,
   responseType: 'json' | 'blob' = 'json',
+  trackLoadingOverride?: boolean,
 ): Promise<T> {
   const token = authToken.get()
   const isFormData =
     typeof FormData !== 'undefined' && options?.body instanceof FormData
 
   const trackLoading =
-    options?.method === undefined ||
-    options.method.toUpperCase() === 'GET'
+    trackLoadingOverride ??
+    (options?.method === undefined ||
+      options.method.toUpperCase() === 'GET')
 
   if (trackLoading) {
     apiLoading.start()
@@ -79,6 +81,10 @@ async function request<T>(
 export const apiClient = {
   get<T>(endpoint: string) {
     return request<T>(endpoint)
+  },
+
+  getQuietly<T>(endpoint: string) {
+    return request<T>(endpoint, undefined, 'json', false)
   },
 
   getBlob(endpoint: string): Promise<Blob> {

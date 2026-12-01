@@ -18,7 +18,13 @@ export function login(data: LoginRequest): Promise<AuthResponse> {
   return apiClient.post<AuthResponse>('/auth/login', data)
 }
 
-export function getCurrentUser(): Promise<CurrentUser> {
+export function getCurrentUser(
+  options?: { trackLoading?: boolean },
+): Promise<CurrentUser> {
+  if (options?.trackLoading === false) {
+    return apiClient.getQuietly<CurrentUser>('/users/me')
+  }
+
   return apiClient.get<CurrentUser>('/users/me')
 }
 

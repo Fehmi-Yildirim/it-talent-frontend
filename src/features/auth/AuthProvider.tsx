@@ -63,7 +63,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setAccessToken(response.accessToken)
       setToken(response.accessToken)
 
-      const currentUser = await getCurrentUser()
+      const currentUser = await getCurrentUser({
+        trackLoading: false,
+      })
       setUser(currentUser)
 
       return response.user
