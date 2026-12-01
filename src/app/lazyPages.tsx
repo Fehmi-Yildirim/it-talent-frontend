@@ -84,6 +84,10 @@ export const ContentPage = lazy(
     () => import('../pages/ContentPage')
 )
 
+export const AdminContentEditPage = lazy(
+    () => import('../features/admin/content/AdminContentEditPage'),
+)
+
 export const CandidateMatchesPage = lazy(
     () => import('../pages/CandidateMatchesPage'),
 )

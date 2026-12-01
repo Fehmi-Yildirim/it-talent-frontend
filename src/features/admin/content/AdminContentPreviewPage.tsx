@@ -20,13 +20,11 @@ function isContentLocale(value: string | null): value is ContentLocale {
 }
 
 function getPreviewContent(translation: ContentTranslation) {
-    return translation.draftContent ?? translation.publishedContent ?? EMPTY_CONTENT
+    return translation.content ?? EMPTY_CONTENT
 }
 
 function getPreviewTitle(translation: ContentTranslation) {
-    return translation.draftTitle?.trim() ||
-        translation.publishedTitle ||
-        'Untitled page'
+    return translation.title?.trim() || 'Untitled page'
 }
 
 export default function AdminContentPreviewPage() {
@@ -114,10 +112,6 @@ export default function AdminContentPreviewPage() {
         )
     }
 
-    const hasDraft = Boolean(
-        selectedTranslation.draftTitle || selectedTranslation.draftContent,
-    )
-
     return (
         <main className="admin-content-preview">
             <header className="admin-content-preview__header">
@@ -127,9 +121,7 @@ export default function AdminContentPreviewPage() {
                     </p>
                     <h1>{getPreviewTitle(selectedTranslation)}</h1>
                     <span className="admin-content-preview__status">
-                        {hasDraft
-                            ? t('adminContent.previewDraft')
-                            : t('adminContent.published')}
+                        {selectedTranslation.status}
                     </span>
                 </div>
 

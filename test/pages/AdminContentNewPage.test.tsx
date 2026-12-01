@@ -95,7 +95,7 @@ describe('AdminContentNewPage', () => {
 
         expect(
             screen.getByRole('button', { name: /create page/i }),
-        ).toBeDisabled()
+        ).toBeEnabled()
 
         expect(
             screen.getByRole('button', { name: /cancel/i }),
@@ -120,7 +120,7 @@ describe('AdminContentNewPage', () => {
         expect(screen.getByLabelText(/content language/i)).toHaveValue('en')
     })
 
-    it('keeps the create button disabled until title and content are provided', async () => {
+    it('validates required fields when submitting the form', async () => {
         const user = userEvent.setup()
         renderAdminContentNewPage()
 
@@ -128,15 +128,12 @@ describe('AdminContentNewPage', () => {
             name: /create page/i,
         })
 
-        expect(createButton).toBeDisabled()
-
-        await user.type(screen.getByLabelText(/title/i), 'About us')
-
-        expect(createButton).toBeDisabled()
-
-        await user.type(screen.getByLabelText('Content'), 'Page introduction')
-
         expect(createButton).toBeEnabled()
+
+        await user.click(createButton)
+
+        expect(await screen.findAllByRole('alert')).toHaveLength(2)
+        expect(mockedCreateContentPage).not.toHaveBeenCalled()
     })
 
     it('creates a page with its title, locale and initial content', async () => {
@@ -159,7 +156,7 @@ describe('AdminContentNewPage', () => {
             expect(mockedCreateContentPage).toHaveBeenCalledWith({
                 title: 'About us',
                 locale: 'en',
-                draftContent: {
+                content: {
                     type: 'doc',
                     content: [
                         {
@@ -206,10 +203,11 @@ describe('AdminContentNewPage', () => {
         await user.type(screen.getByLabelText(/title/i), '   ')
         await user.type(screen.getByLabelText('Content'), 'Introduction')
 
-        expect(
+        await user.click(
             screen.getByRole('button', { name: /create page/i }),
-        ).toBeDisabled()
+        )
 
+        expect(await screen.findByRole('alert')).toBeInTheDocument()
         expect(mockedCreateContentPage).not.toHaveBeenCalled()
     })
 
@@ -219,10 +217,11 @@ describe('AdminContentNewPage', () => {
 
         await user.type(screen.getByLabelText(/title/i), 'About us')
 
-        expect(
+        await user.click(
             screen.getByRole('button', { name: /create page/i }),
-        ).toBeDisabled()
+        )
 
+        expect(await screen.findByRole('alert')).toBeInTheDocument()
         expect(mockedCreateContentPage).not.toHaveBeenCalled()
     })
 

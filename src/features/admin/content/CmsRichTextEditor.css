@@ -14,6 +14,15 @@
     box-shadow: 0 0 0 2px var(--color-primary-soft);
 }
 
+.cms-editor--invalid {
+    border-color: var(--color-danger);
+}
+
+.cms-editor--invalid:focus-within {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
 .cms-editor--disabled {
     background: var(--color-background);
     opacity: 0.7;
@@ -68,6 +77,10 @@
         color 0.2s ease;
 }
 
+.cms-editor .rich-text-toolbar__button svg {
+    flex-shrink: 0;
+}
+
 .cms-editor .rich-text-toolbar__button:hover:not(:disabled) {
     border-color: var(--color-border);
     background: var(--color-surface);
@@ -97,6 +110,7 @@
     outline: none;
     color: var(--color-text);
     line-height: 1.7;
+    font-synthesis: weight style;
 }
 
 .cms-editor .tiptap> :first-child {
@@ -160,12 +174,24 @@
     border-top: 1px solid var(--color-border);
 }
 
-.cms-editor .tiptap p.is-editor-empty:first-child::before {
-    float: left;
-    height: 0;
-    color: var(--color-text-muted);
-    content: attr(data-placeholder);
-    pointer-events: none;
+/* Inline text formatting */
+.cms-editor .tiptap strong,
+.cms-editor .tiptap b {
+    font-weight: 700 !important;
+}
+
+.cms-editor .tiptap em,
+.cms-editor .tiptap i {
+    font-style: italic !important;
+}
+
+.cms-editor .tiptap u {
+    text-decoration: underline;
+}
+
+.cms-editor .tiptap s,
+.cms-editor .tiptap del {
+    text-decoration: line-through;
 }
 
 @media (max-width: 640px) {

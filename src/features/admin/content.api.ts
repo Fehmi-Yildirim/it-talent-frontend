@@ -1,18 +1,21 @@
-
 import { apiClient } from '../../services/api/apiClient'
 
 export type ContentLocale = 'nl' | 'en'
+
+export type ContentStatus =
+    | 'DRAFT'
+    | 'PUBLISHED'
+    | 'PRIVATE'
+    | 'ARCHIVED'
 
 export interface ContentTranslation {
     id: string
     pageId: string
     locale: ContentLocale
     slug: string
-    draftTitle: string | null
-    draftContent: Record<string, unknown> | null
-    publishedTitle: string | null
-    publishedContent: Record<string, unknown> | null
-    isPublished: boolean
+    title: string | null
+    content: Record<string, unknown> | null
+    status: ContentStatus
     publishedAt: string | null
     updatedAt: string
 }
@@ -27,18 +30,23 @@ export interface ContentPage {
 export interface CreateContentRequest {
     title: string
     locale: ContentLocale
-    draftContent: Record<string, unknown>
+    content: Record<string, unknown>
 }
 
 export interface UpdateContentTranslationRequest {
-    draftTitle?: string
-    draftContent?: Record<string, unknown>
+    title?: string
+    content?: Record<string, unknown>
+    status?: ContentStatus
+}
+
+export interface UpdateContentStatusRequest {
+    status: ContentStatus
 }
 
 export interface PublicContentPage {
     locale: ContentLocale
-    publishedTitle: string
-    publishedContent: Record<string, unknown>
+    title: string
+    content: Record<string, unknown>
     publishedAt: string
 }
 
@@ -72,22 +80,29 @@ export async function updateContentTranslation(
     )
 }
 
+export async function updateContentStatus(
+    id: string,
+    locale: ContentLocale,
+    data: UpdateContentStatusRequest,
+): Promise<ContentTranslation> {
+    return apiClient.patch<ContentTranslation>(
+        `${adminContentEndpoint}/${id}/translations/${locale}/status`,
+        data,
+    )
+}
+
 export async function publishContentTranslation(
     id: string,
     locale: ContentLocale,
 ): Promise<ContentTranslation> {
-    return apiClient.post<ContentTranslation>(
-        `${adminContentEndpoint}/${id}/translations/${locale}/publish`,
-    )
+    return updateContentStatus(id, locale, { status: 'PUBLISHED' })
 }
 
 export async function unpublishContentTranslation(
     id: string,
     locale: ContentLocale,
 ): Promise<ContentTranslation> {
-    return apiClient.post<ContentTranslation>(
-        `${adminContentEndpoint}/${id}/translations/${locale}/unpublish`,
-    )
+    return updateContentStatus(id, locale, { status: 'DRAFT' })
 }
 
 export async function deleteContentTranslation(

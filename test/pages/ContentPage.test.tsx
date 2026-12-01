@@ -1,4 +1,4 @@
-import { render, screen, } from '../test-utils'
+import { render, screen } from '../test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import ContentPage from '../../src/pages/ContentPage'
 import { getPublicContentPage } from '../../src/features/admin/content.api'
@@ -35,8 +35,8 @@ const mockedGetPublicContentPage = vi.mocked(getPublicContentPage)
 
 const englishPage: PublicContentPage = {
     locale: 'en',
-    publishedTitle: 'About this app',
-    publishedContent: {
+    title: 'About this app',
+    content: {
         type: 'doc',
         content: [
             {
@@ -102,8 +102,8 @@ const englishPage: PublicContentPage = {
 
 const dutchPage: PublicContentPage = {
     locale: 'nl',
-    publishedTitle: 'Over deze app',
-    publishedContent: {
+    title: 'Over deze app',
+    content: {
         type: 'doc',
         content: [
             {
@@ -224,9 +224,7 @@ describe('ContentPage', () => {
 
         await screen.findByText('Welcome to IT Talent.')
 
-        expect(
-            screen.getByRole('list'),
-        ).toBeInTheDocument()
+        expect(screen.getByRole('list')).toBeInTheDocument()
 
         expect(
             screen.getByText('Find opportunities'),
@@ -267,11 +265,10 @@ describe('ContentPage', () => {
         )
     })
 
-
     it('removes unsafe link protocols from CMS content', async () => {
         const unsafePage: PublicContentPage = {
             ...englishPage,
-            publishedContent: {
+            content: {
                 type: 'doc',
                 content: [
                     {
@@ -306,5 +303,4 @@ describe('ContentPage', () => {
         expect(link).not.toHaveAttribute('href', 'javascript:alert(1)')
         expect(container.querySelector('[onerror]')).not.toBeInTheDocument()
     })
-
 })

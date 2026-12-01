@@ -8,6 +8,7 @@ import LazyPage from './LazyPage'
 import {
   AdminSkillsPage,
   AdminContentPage,
+  AdminContentEditPage,
   AdminContentNewPage,
   AdminContentPreviewPage,
   AdminUsersPage,
@@ -257,6 +258,14 @@ function createAppRoute(path: '/' | '/nl', language: Language) {
                 element: (
                   <LazyPage>
                     <AdminContentPage />
+                  </LazyPage>
+                ),
+              },
+              {
+                path: 'admin/content/:pageId/edit',
+                element: (
+                  <LazyPage>
+                    <AdminContentEditPage />
                   </LazyPage>
                 ),
               },

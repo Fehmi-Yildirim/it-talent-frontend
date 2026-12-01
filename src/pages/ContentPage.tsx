@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { generateHTML } from '@tiptap/core'
 import type { JSONContent } from '@tiptap/core'
@@ -78,9 +77,7 @@ function ContentPage({ slugs }: ContentPageProps) {
         return (
             <main className="content-page">
                 <div className="content-page__content">
-                    <p role="status">
-                        {t('contentPage.loading')}
-                    </p>
+                    <p role="status">{t('contentPage.loading')}</p>
                 </div>
             </main>
         )
@@ -90,15 +87,13 @@ function ContentPage({ slugs }: ContentPageProps) {
         return (
             <main className="content-page">
                 <div className="content-page__content">
-                    <p role="alert">
-                        {t('contentPage.unavailable')}
-                    </p>
+                    <p role="alert">{t('contentPage.unavailable')}</p>
                 </div>
             </main>
         )
     }
 
-    const content = page.publishedContent as JSONContent
+    const content = page.content as JSONContent
 
     const contentWithoutDuplicateTitle = {
         ...content,
@@ -109,7 +104,7 @@ function ContentPage({ slugs }: ContentPageProps) {
                 node.content
                     ?.map((item) => item.text ?? '')
                     .join('')
-                    .trim() === page.publishedTitle.trim()
+                    .trim() === page.title.trim()
             ) {
                 return false
             }
@@ -128,7 +123,7 @@ function ContentPage({ slugs }: ContentPageProps) {
     return (
         <main className="content-page">
             <div className="content-page__content">
-                <h1>{page.publishedTitle}</h1>
+                <h1>{page.title}</h1>
 
                 <div
                     className="content-page__rich-content"
