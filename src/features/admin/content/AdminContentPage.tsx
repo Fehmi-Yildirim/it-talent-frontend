@@ -199,7 +199,9 @@ export default function AdminContentPage() {
                                                         {
                                                             label: t('common.edit'),
                                                             onClick: () =>
-                                                                navigate(`/admin/content/${page.id}/edit`),
+                                                                navigate(
+                                                                    `/admin/content/${page.id}/edit?locale=${displayedTranslation?.locale ?? tableLocale}`
+                                                                ),
                                                         },
                                                         {
                                                             label: t('common.delete'),

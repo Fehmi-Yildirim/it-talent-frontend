@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from '../../../i18n/useTranslation'
 import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog'
 import {
@@ -44,7 +44,16 @@ function getStatusLabel(status: ContentStatus): string {
 export default function AdminContentEditPage() {
     const { t, language } = useTranslation()
     const { pageId } = useParams<{ pageId: string }>()
-    const activeLocale: ContentLocale = language === 'en' ? 'en' : 'nl'
+    const [searchParams] = useSearchParams()
+
+    const requestedLocale = searchParams.get('locale')
+
+    const activeLocale: ContentLocale =
+        requestedLocale === 'en' || requestedLocale === 'nl'
+            ? requestedLocale
+            : language === 'en'
+                ? 'en'
+                : 'nl'
 
     const [page, setPage] = useState<ContentPage | null>(null)
     const [locale, setLocale] = useState<ContentLocale>(activeLocale)
@@ -254,11 +263,6 @@ export default function AdminContentEditPage() {
     return (
         <div className="admin-content-page">
             <h1>{t('adminContent.editPage')}{page ? `: ${selectedTranslation?.title || title || 'Untitled page'}` : ''}</h1>
-            <p>
-                <Link to="/admin/content" className="btn btn-secondary">
-                    {t('common.cancel')}
-                </Link>
-            </p>
 
             {error && (
                 <p
