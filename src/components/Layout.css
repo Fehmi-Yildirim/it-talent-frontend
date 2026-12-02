@@ -1,5 +1,5 @@
 /* ========================================
-   IT Talent – Layout design system
+   MatchIT – Layout design system
    Issue #132
    ======================================== */
 
@@ -101,7 +101,7 @@
     border-radius: 10px;
     background: var(--layout-primary);
     color: #fff;
-    content: "IT";
+    content: "M";
     font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: -0.04em;

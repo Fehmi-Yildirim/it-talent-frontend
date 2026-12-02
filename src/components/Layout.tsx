@@ -263,8 +263,8 @@ function Layout() {
               to="/admin/users"
               onClick={closeAdminNav}
             >
-              <span className="admin-sidebar__brand-mark">IT</span>
-              <span>IT Talent</span>
+              <span className="admin-sidebar__brand-mark">M</span>
+              <span>MatchIT</span>
             </Link>
 
             <div className="admin-sidebar__section">
@@ -408,7 +408,7 @@ function Layout() {
                 to="/"
                 onClick={closeMobileNav}
               >
-                IT Talent
+                MatchIT
               </Link>
 
               <button

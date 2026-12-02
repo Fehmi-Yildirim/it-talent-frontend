@@ -1045,7 +1045,7 @@ function ProfilePage() {
 
       <div className="profile-header">
         <div>
-          <p className="profile-eyebrow">IT Talent</p>
+          <p className="profile-eyebrow">MatchIT</p>
           <h1>{t('profile.title')}</h1>
         </div>
       </div>

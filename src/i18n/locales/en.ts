@@ -1,8 +1,8 @@
 export const en = {
     about: {
-        eyebrow: 'IT Talent Platform',
-        title: 'About IT Talent',
-        intro: 'IT Talent connects candidates and recruiters through a platform focused on the IT job market.',
+        eyebrow: 'MatchIT Platform',
+        title: 'About MatchIT',
+        intro: 'MatchIT connects candidates and recruiters through a platform focused on the IT job market.',
         missionTitle: 'Our purpose',
         missionDescription: 'Our goal is to make it easier for IT professionals and recruiters to find the right match.',
         candidatesTitle: 'For candidates',
@@ -613,7 +613,7 @@ export const en = {
         loadError: 'Unable to load the dashboard. Try again.',
         retry: 'Retry',
         title: 'Dashboard',
-        eyebrow: 'IT Talent Dashboard',
+        eyebrow: 'MatchIT Dashboard',
         welcomeBack: 'Welcome back',
         viewProfile: 'View profile',
 
@@ -718,12 +718,12 @@ export const en = {
     },
 
     landing: {
-        title: 'IT Talent',
-        eyebrow: 'IT Talent Platform',
+        title: 'MatchIT',
+        eyebrow: 'MatchIT Platform',
         subtitle:
             'Connect talent with the right IT opportunities.',
         description:
-            'IT Talent helps candidates and recruiters connect through a focused platform for the IT job market.',
+            'MatchIT helps candidates and recruiters connect through a focused platform for the IT job market.',
         goToDashboard: 'Go to dashboard',
         getStarted: 'Get started',
         demoLoading: 'Opening demo account...',
@@ -763,7 +763,7 @@ export const en = {
 
         recruiters: {
             label: 'For recruiters',
-            title: 'Find IT talent',
+            title: 'Find MatchIT',
             description:
                 'Build your recruiter profile and connect with professionals for your hiring needs.',
             getStarted: 'Get started',

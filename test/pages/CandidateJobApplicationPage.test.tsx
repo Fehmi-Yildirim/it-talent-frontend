@@ -50,9 +50,9 @@ const candidateJob: CandidateJob = {
     salaryMax: 70000,
     company: {
         id: 'company-1',
-        name: 'IT Talent',
+        name: 'MatchIT',
         slug: 'it-talent',
-        description: 'IT Talent company',
+        description: 'MatchIT company',
         location: 'Amsterdam',
         website: 'https://example.com',
     },

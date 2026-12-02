@@ -56,7 +56,7 @@ describe('application routes', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'IT Talent',
+        name: 'MatchIT',
       }),
     ).toBeInTheDocument()
   })
@@ -75,7 +75,7 @@ describe('application routes', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'IT Talent',
+        name: 'MatchIT',
       }),
     ).toBeInTheDocument()
 
