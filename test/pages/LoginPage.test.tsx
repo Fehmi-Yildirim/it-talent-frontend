@@ -6,6 +6,7 @@ import '@testing-library/jest-dom/vitest'
 import LoginPage from '../../src/pages/LoginPage'
 import { login } from '../../src/features/auth/auth.api'
 import { AuthProvider } from '../../src/features/auth/AuthProvider'
+import { ACCESS_TOKEN_KEY } from '../../src/config/app'
 
 vi.mock('../../src/features/auth/auth.api', () => ({
   login: vi.fn(),
@@ -76,7 +77,7 @@ describe('LoginPage', () => {
         lastName: 'User',
         role: 'CANDIDATE',
         status: 'ACTIVE',
-      isDemo: false,
+        isDemo: false,
       },
       accessToken: 'test-token',
     })
@@ -124,7 +125,7 @@ describe('LoginPage', () => {
         lastName: 'User',
         role: 'CANDIDATE',
         status: 'PENDING',
-      isDemo: false,
+        isDemo: false,
       },
       accessToken: 'test-token',
     })
@@ -139,6 +140,6 @@ describe('LoginPage', () => {
       'Account is not active.',
     )
 
-    expect(localStorage.getItem('it-talent-access-token')).toBeNull()
+    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBeNull()
   })
 })

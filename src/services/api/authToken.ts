@@ -1,4 +1,4 @@
-const ACCESS_TOKEN_KEY = 'it-talent-access-token'
+import { ACCESS_TOKEN_KEY } from '../../config/app'
 
 export const authToken = {
   get(): string | null {

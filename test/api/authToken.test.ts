@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { ACCESS_TOKEN_KEY } from '../../src/config/app'
 import { authToken } from '../../src/services/api/authToken'
 
 describe('authToken', () => {
@@ -13,7 +14,7 @@ describe('authToken', () => {
   it('stores an access token', () => {
     authToken.set('test-token')
 
-    expect(localStorage.getItem('it-talent-access-token')).toBe('test-token')
+    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe('test-token')
   })
 
   it('returns the stored access token', () => {
@@ -34,6 +35,6 @@ describe('authToken', () => {
 
     authToken.clear()
 
-    expect(authToken.get()).toBeNull()
+    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBeNull()
   })
 })

@@ -1,4 +1,4 @@
-const ACCESS_TOKEN_KEY = 'it-talent-access-token'
+import { ACCESS_TOKEN_KEY } from '../../config/app'
 
 export function getAccessToken(): string | null {
   return localStorage.getItem(ACCESS_TOKEN_KEY)
