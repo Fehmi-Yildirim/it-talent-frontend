@@ -47,7 +47,7 @@ const englishPage: PublicContentPage = {
             {
                 type: 'paragraph',
                 content: [
-                    { type: 'text', text: 'Welcome to IT Talent.' },
+                    { type: 'text', text: 'Welcome to MatchIT.' },
                 ],
             },
             {
@@ -114,7 +114,7 @@ const dutchPage: PublicContentPage = {
             {
                 type: 'paragraph',
                 content: [
-                    { type: 'text', text: 'Welkom bij IT Talent.' },
+                    { type: 'text', text: 'Welkom bij MatchIT.' },
                 ],
             },
         ],
@@ -164,7 +164,7 @@ describe('ContentPage', () => {
         ).toBeInTheDocument()
 
         expect(
-            screen.getByText('Welcome to IT Talent.'),
+            screen.getByText('Welcome to MatchIT.'),
         ).toBeInTheDocument()
 
         expect(
@@ -194,7 +194,7 @@ describe('ContentPage', () => {
         ).toBeInTheDocument()
 
         expect(
-            screen.getByText('Welkom bij IT Talent.'),
+            screen.getByText('Welkom bij MatchIT.'),
         ).toBeInTheDocument()
 
         expect(mockedGetPublicContentPage).toHaveBeenCalledWith(
@@ -208,7 +208,7 @@ describe('ContentPage', () => {
 
         renderContentPage()
 
-        await screen.findByText('Welcome to IT Talent.')
+        await screen.findByText('Welcome to MatchIT.')
 
         expect(
             screen.getAllByRole('heading', {
@@ -222,7 +222,7 @@ describe('ContentPage', () => {
 
         renderContentPage()
 
-        await screen.findByText('Welcome to IT Talent.')
+        await screen.findByText('Welcome to MatchIT.')
 
         expect(screen.getByRole('list')).toBeInTheDocument()
 

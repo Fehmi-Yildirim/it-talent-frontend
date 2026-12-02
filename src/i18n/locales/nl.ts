@@ -8,9 +8,9 @@ type DeepString<T> = {
 
 export const nl: DeepString<typeof en> = {
     about: {
-        eyebrow: 'IT Talent Platform',
-        title: 'Over IT Talent',
-        intro: 'IT Talent brengt kandidaten en recruiters samen via een platform dat zich richt op de IT-arbeidsmarkt.',
+        eyebrow: 'MatchIT Platform',
+        title: 'Over MatchIT',
+        intro: 'MatchIT brengt kandidaten en recruiters samen via een platform dat zich richt op de IT-arbeidsmarkt.',
         missionTitle: 'Ons doel',
         missionDescription: 'We willen het voor IT-professionals en recruiters eenvoudiger maken om de juiste match te vinden.',
         candidatesTitle: 'Voor kandidaten',
@@ -659,7 +659,7 @@ export const nl: DeepString<typeof en> = {
         title:
             'Dashboard',
         eyebrow:
-            'IT Talent Dashboard',
+            'MatchIT Dashboard',
         welcomeBack:
             'Welkom terug',
         viewProfile:
@@ -833,13 +833,13 @@ export const nl: DeepString<typeof en> = {
 
     landing: {
         title:
-            'IT Talent',
+            'MatchIT',
         eyebrow:
-            'IT Talent Platform',
+            'MatchIT Platform',
         subtitle:
             'Verbind talent met de juiste IT-kansen.',
         description:
-            'IT Talent helpt kandidaten en recruiters met elkaar te verbinden via een gericht platform voor de IT-arbeidsmarkt.',
+            'MatchIT helpt kandidaten en recruiters met elkaar te verbinden via een gericht platform voor de IT-arbeidsmarkt.',
         goToDashboard:
             'Ga naar dashboard',
         getStarted:

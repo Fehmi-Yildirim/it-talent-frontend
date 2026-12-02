@@ -194,7 +194,7 @@ function LandingPage() {
             <div className="demo-loading-spinner" />
 
             <span className="demo-loading-eyebrow">
-              IT TALENT PLATFORM
+              MatchIT PLATFORM
             </span>
 
             <h2>{t('landing.demoStartup.title')}</h2>
@@ -249,7 +249,7 @@ function LandingPage() {
       )}
 
       <footer className="landing-footer">
-        <span>© {new Date().getFullYear()} IT Talent</span>
+        <span>© {new Date().getFullYear()} MatchIT</span>
       </footer>
     </div>
   )
