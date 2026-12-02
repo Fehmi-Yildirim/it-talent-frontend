@@ -195,7 +195,7 @@ describe('application routes', () => {
   })
 
   it('renders dashboard for authenticated users', async () => {
-    mockedGetAccessToken.mockReturnValue('test-token')
+    mockedGetAccessToken.mockReturnValue('test-access-token')
 
     mockedGetCurrentUser.mockResolvedValue({
       id: 'user-1',
@@ -273,7 +273,7 @@ describe('application routes', () => {
   })
 
   it('renders profile for authenticated users', async () => {
-    mockedGetAccessToken.mockReturnValue('test-token')
+    mockedGetAccessToken.mockReturnValue('test-access-token')
 
     mockedGetCurrentUser.mockResolvedValue({
       id: 'user-1',

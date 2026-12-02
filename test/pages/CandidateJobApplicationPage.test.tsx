@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import CandidateJobApplicationPage from '../../src/pages/CandidateJobApplicationPage'
@@ -8,7 +8,6 @@ import { getCandidateJobById } from '../../src/features/jobs/jobs.api'
 import { getCandidateProfile } from '../../src/features/candidate/candidate.api'
 import type { CandidateProfile } from '../../src/types/candidate'
 import { I18nProvider } from '../../src/i18n/context'
-
 
 vi.mock('../../src/features/jobs/jobs.api', () => ({
     getCandidateJobById: vi.fn(),
@@ -51,7 +50,7 @@ const candidateJob: CandidateJob = {
     company: {
         id: 'company-1',
         name: 'MatchIT',
-        slug: 'it-talent',
+        slug: 'matchit',
         description: 'MatchIT company',
         location: 'Amsterdam',
         website: 'https://example.com',

@@ -1,37 +1,46 @@
-# React + TypeScript + Vite
+# MatchIT Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The frontend application for **MatchIT**, connecting IT talent with the right opportunities.
 
-Currently, two official plugins are available:
+This project is built with React, TypeScript and Vite. It provides the user interface for the MatchIT platform and communicates with the backend API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology stack
 
-## React Compiler
+- React
+- TypeScript
+- Vite
+- Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the Oxlint configuration
+### Prerequisites
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- Node.js
+- npm
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Installation
+
+Clone the repository and install the dependencies:
+
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Start the development server
 
-## Environment Configuration
+```bash
+npm run dev
+```
+
+Vite will start the local development server and display the URL in your terminal.
+
+### Production build
+
+```bash
+npm run build
+```
+
+## Environment configuration
 
 The frontend uses environment variables to configure the API base URL.
 
@@ -43,7 +52,7 @@ The frontend uses environment variables to configure the API base URL.
    cp .env.example .env.local
    ```
 
-   On Windows PowerShell, you can use:
+   On Windows PowerShell:
 
    ```powershell
    Copy-Item .env.example .env.local
@@ -55,16 +64,33 @@ The frontend uses environment variables to configure the API base URL.
    VITE_API_BASE_URL=http://localhost:3000/api/v1
    ```
 
-3. Start the frontend using the development command configured in `package.json`.
+3. Start the frontend using the development command.
 
 ### Security notes
 
 - Keep `.env.local` and other environment-specific files out of version control.
-- `.env.example` is the tracked template for required environment variables. Keep its values safe and suitable for sharing.
-- Variables prefixed with `VITE_` are exposed to client-side code and may be included in the built frontend. **Never store secrets, API keys, passwords, or private tokens in `VITE_` variables.**
-- Store sensitive credentials on the backend, not in the frontend environment configuration.
+- `.env.example` is the tracked template for required environment variables.
+- Variables prefixed with `VITE_` are exposed to client-side code and may be included in the production build.
+- Never store secrets, API keys, passwords or private credentials in `VITE_` variables.
+- Sensitive credentials must be stored and managed on the backend.
 
-## Related repositories
+## Project structure
 
-- [Backend](https://github.com/Fehmi-Yildirim/it-talent-backend)
+The source code is organized into application pages, features, shared components, services and localization resources.
+
+- `src/features/` — application features and feature-specific logic
+- `src/pages/` — application pages
+- `src/services/` — API and service integrations
+- `src/i18n/` — localization and translations
+- `test/` — automated tests
+
+## Related repositories and documentation
+
+- [MatchIT Backend](https://github.com/Fehmi-Yildirim/matchit-backend)
 - [Project documentation](./docs/)
+
+## Development notes
+
+This project uses Vite for development and production builds. Oxlint is used for code quality checks.
+
+For additional information about the available scripts and configuration, refer to `package.json` and the project configuration files.

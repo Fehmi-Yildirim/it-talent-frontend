@@ -2,10 +2,10 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import '@testing-library/jest-dom/vitest'
-
 import ProtectedRoute from '../../src/app/ProtectedRoute'
 import { AuthProvider } from '../../src/features/auth/AuthProvider'
 import { getCurrentUser } from '../../src/features/auth/auth.api'
+import { ACCESS_TOKEN_KEY } from '../../src/config/app'
 
 vi.mock('../../src/features/auth/auth.api', () => ({
   getCurrentUser: vi.fn(),
@@ -47,7 +47,7 @@ describe('ProtectedRoute', () => {
   })
 
   it('renders protected content when an access token exists', async () => {
-    localStorage.setItem('it-talent-access-token', 'test-token')
+    localStorage.setItem(ACCESS_TOKEN_KEY, 'test-token')
 
     mockedGetCurrentUser.mockResolvedValue(currentUser)
 
@@ -73,7 +73,7 @@ describe('ProtectedRoute', () => {
   })
 
   it('clears an invalid session and redirects to login', async () => {
-    localStorage.setItem('it-talent-access-token', 'expired-token')
+    localStorage.setItem(ACCESS_TOKEN_KEY, 'expired-token')
 
     mockedGetCurrentUser.mockRejectedValue(new Error('Unauthorized'))
 
@@ -95,7 +95,7 @@ describe('ProtectedRoute', () => {
       expect(screen.getByText('Login page')).toBeInTheDocument()
     })
 
-    expect(localStorage.getItem('it-talent-access-token')).toBeNull()
+    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBeNull()
 
     expect(screen.queryByText('Dashboard content')).not.toBeInTheDocument()
 
