@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
 import type { DemoLoginRole } from '../types/auth'
 import { useTranslation } from '../i18n/useTranslation'
+import { getLocalizedPath } from '../i18n/routing'
 import {
   getPublicContentPage,
   type ContentLocale,
@@ -93,7 +94,10 @@ function LandingPage() {
               </Link>
             ) : (
               <>
-                <Link to="/register" className="landing-primary-button">
+                <Link
+                  to={getLocalizedPath('/register', language)}
+                  className="landing-primary-button"
+                >
                   {t('landing.getStarted')} →
                 </Link>
 
@@ -122,7 +126,7 @@ function LandingPage() {
 
           {!isAuthenticated && (
             <>
-              <Link to="https://it-talent.onrender.com/register">
+              <Link to={getLocalizedPath('/register', language)}>
                 {t('landing.candidates.createAccount')}
               </Link>
 
@@ -155,7 +159,7 @@ function LandingPage() {
 
           {!isAuthenticated && (
             <>
-              <Link to="https://it-talent.onrender.com/register">
+              <Link to={getLocalizedPath('/register', language)}>
                 {t('landing.recruiters.getStarted')}
               </Link>
 
