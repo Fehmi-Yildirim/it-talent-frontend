@@ -10,8 +10,6 @@ import {
   getCandidateDashboard,
   getRecruiterDashboard,
 } from '../../src/features/dashboard/dashboard.api'
-import { ACCESS_TOKEN_KEY } from '../../src/config/app'
-
 
 vi.mock('../../src/features/auth/auth.api', () => ({
   getCurrentUser: vi.fn(),
@@ -197,7 +195,7 @@ describe('application routes', () => {
   })
 
   it('renders dashboard for authenticated users', async () => {
-    mockedGetAccessToken.mockReturnValue(ACCESS_TOKEN_KEY)
+    mockedGetAccessToken.mockReturnValue('test-access-token')
 
     mockedGetCurrentUser.mockResolvedValue({
       id: 'user-1',
@@ -275,7 +273,7 @@ describe('application routes', () => {
   })
 
   it('renders profile for authenticated users', async () => {
-    mockedGetAccessToken.mockReturnValue(ACCESS_TOKEN_KEY)
+    mockedGetAccessToken.mockReturnValue('test-access-token')
 
     mockedGetCurrentUser.mockResolvedValue({
       id: 'user-1',
