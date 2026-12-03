@@ -87,7 +87,7 @@ The source code is organized into application pages, features, shared components
 ## Related repositories and documentation
 
 - [MatchIT Backend](https://github.com/Fehmi-Yildirim/matchit-backend)
-- [Project documentation](./docs/)
+- [Project documentation](https://github.com/Fehmi-Yildirim/matchit-docs)
 
 ## Development notes
 
