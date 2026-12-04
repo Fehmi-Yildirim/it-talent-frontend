@@ -365,8 +365,8 @@ function CompanyManagement() {
     }
 
     const backLink = (
-        <Link to="/dashboard" className="back-link">
-            {t('common.backToDashboard')}
+        <Link to="/profile" className="back-link">
+            {t('profile.backToProfile')}
         </Link>
     )
 

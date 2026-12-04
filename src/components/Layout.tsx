@@ -486,14 +486,6 @@ function Layout() {
                       {isRecruiter && (
                         <>
                           <NavLink
-                            to="/recruiter/company"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
-                          >
-                            {t('dashboard.recruiter.company')}
-                          </NavLink>
-
-                          <NavLink
                             to="/recruiter/jobs"
                             className={navLinkClass}
                             onClick={closeMobileNav}

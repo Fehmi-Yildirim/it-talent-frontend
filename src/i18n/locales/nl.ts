@@ -896,100 +896,54 @@ export const nl: DeepString<typeof en> = {
     },
 
     profile: {
-        title:
-            'Profiel',
-        account:
-            'Account',
-        accountInformation:
-            'Accountgegevens',
-        firstName:
-            'Voornaam',
-        lastName:
-            'Achternaam',
-        editAccount:
-            'Account bewerken',
-        saveAccount:
-            'Account opslaan',
-        candidateProfile:
-            'Kandidaatprofiel',
-        createCandidateProfile:
-            'Kandidaatprofiel aanmaken',
-        editProfile:
-            'Profiel bewerken',
-        loading:
-            'Kandidaatprofiel laden...',
-        profileUnavailable:
-            'Profiel niet beschikbaar',
-        headline:
-            'Kopregel',
-        summary:
-            'Samenvatting',
-        minimumSalary:
-            'Minimumsalaris',
-        maximumSalary:
-            'Maximumsalaris',
-        currency:
-            'Valuta',
-        availabilityDate:
-            'Beschikbaarheidsdatum',
-        availability:
-            'Beschikbaarheid',
-        remotePreference:
-            'Voorkeur voor werken op afstand',
-        saveProfile:
-            'Profiel opslaan',
-        createProfile:
-            'Profiel aanmaken',
-        profileUpdated:
-            'Profiel succesvol bijgewerkt.',
-        profileCreated:
-            'Profiel succesvol aangemaakt.',
-        accountUpdated:
-            'Accountgegevens zijn succesvol bijgewerkt.',
-        unauthorizedAccess:
-            'Je hebt geen toegang tot je kandidaatprofiel.',
-        serverLoadError:
-            'De server heeft een fout veroorzaakt bij het laden van je kandidaatprofiel.',
-        connectionError:
-            'Kan geen verbinding maken met de server. Controleer je verbinding en probeer het opnieuw.',
-        loadError:
-            'Je kandidaatprofiel kan niet worden geladen.',
-        unauthorizedModify:
-            'Je hebt geen toestemming om je kandidaatprofiel te wijzigen.',
-        invalidInformation:
-            'Controleer je profielgegevens en probeer het opnieuw.',
-        invalidAccountInformation:
-            'Controleer je voornaam en achternaam en probeer het opnieuw.',
-        profileAlreadyExists:
-            'Er bestaat al een kandidaatprofiel.',
-        processingError:
-            'De profielgegevens konden niet worden verwerkt. Controleer je invoer.',
-        serverError:
-            'De server heeft een fout veroorzaakt. Probeer het later opnieuw.',
-        updateError:
-            'Je kandidaatprofiel kan niet worden bijgewerkt.',
-        createError:
-            'Je kandidaatprofiel kan niet worden aangemaakt.',
-        accountUpdateError:
-            'Je accountgegevens kunnen niet worden bijgewerkt.',
-        recruiterInformation:
-            'Recruiterinformatie',
-        recruiterLoading:
-            'Recruiterprofiel laden...',
-        recruiterUnavailable:
-            'Recruiterprofiel niet beschikbaar',
-        recruiterLoadError:
-            'Het recruiterprofiel kon niet worden geladen.',
-        recruiterUpdated:
-            'Recruiterprofiel opgeslagen.',
-        recruiterUpdateError:
-            'Het recruiterprofiel kon niet worden opgeslagen.',
-        jobTitle:
-            'Functietitel',
-        jobTitlePlaceholder:
-            'bijv. Senior Recruiter',
-        saveRecruiterProfile:
-            'Profiel opslaan',
+        title: 'Profiel',
+        account: 'Account',
+        accountInformation: 'Accountgegevens',
+        firstName: 'Voornaam',
+        lastName: 'Achternaam',
+        editAccount: 'Account bewerken',
+        saveAccount: 'Account opslaan',
+        candidateProfile: 'Kandidaatprofiel',
+        backToProfile: 'Terug naar profiel',
+        createCandidateProfile: 'Kandidaatprofiel aanmaken',
+        editProfile: 'Profiel bewerken',
+        loading: 'Kandidaatprofiel laden...',
+        profileUnavailable: 'Profiel niet beschikbaar',
+        headline: 'Kopregel',
+        summary: 'Samenvatting',
+        minimumSalary: 'Minimumsalaris',
+        maximumSalary: 'Maximumsalaris',
+        currency: 'Valuta',
+        availabilityDate: 'Beschikbaarheidsdatum',
+        availability: 'Beschikbaarheid',
+        remotePreference: 'Voorkeur voor werken op afstand',
+        saveProfile: 'Profiel opslaan',
+        createProfile: 'Profiel aanmaken',
+        profileUpdated: 'Profiel succesvol bijgewerkt.',
+        profileCreated: 'Profiel succesvol aangemaakt.',
+        accountUpdated: 'Accountgegevens zijn succesvol bijgewerkt.',
+        unauthorizedAccess: 'Je hebt geen toegang tot je kandidaatprofiel.',
+        serverLoadError: 'De server heeft een fout veroorzaakt bij het laden van je kandidaatprofiel.',
+        connectionError: 'Kan geen verbinding maken met de server. Controleer je verbinding en probeer het opnieuw.',
+        loadError: 'Je kandidaatprofiel kan niet worden geladen.',
+        unauthorizedModify: 'Je hebt geen toestemming om je kandidaatprofiel te wijzigen.',
+        invalidInformation: 'Controleer je profielgegevens en probeer het opnieuw.',
+        invalidAccountInformation: 'Controleer je voornaam en achternaam en probeer het opnieuw.',
+        profileAlreadyExists: 'Er bestaat al een kandidaatprofiel.',
+        processingError: 'De profielgegevens konden niet worden verwerkt. Controleer je invoer.',
+        serverError: 'De server heeft een fout veroorzaakt. Probeer het later opnieuw.',
+        updateError: 'Je kandidaatprofiel kan niet worden bijgewerkt.',
+        createError: 'Je kandidaatprofiel kan niet worden aangemaakt.',
+        accountUpdateError: 'Je accountgegevens kunnen niet worden bijgewerkt.',
+        recruiterInformation: 'Recruiterinformatie',
+        recruiterLoading: 'Recruiterprofiel laden...',
+        recruiterUnavailable: 'Recruiterprofiel niet beschikbaar',
+        recruiterLoadError: 'Het recruiterprofiel kon niet worden geladen.',
+        recruiterUpdated: 'Recruiterprofiel opgeslagen.',
+        recruiterUpdateError: 'Het recruiterprofiel kon niet worden opgeslagen.',
+        jobTitle: 'Functietitel',
+        jobTitlePlaceholder: 'bijv. Senior Recruiter',
+        saveRecruiterProfile: 'Profiel opslaan',
 
         validation: {
             required: 'Dit veld is verplicht.',

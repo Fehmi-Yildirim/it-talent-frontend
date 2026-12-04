@@ -1186,6 +1186,25 @@ function ProfilePage() {
                     </div>
                   </dl>
                 </div>
+
+                <div className="profile-subsection">
+                  <div>
+                    <p className="profile-eyebrow">
+                      {t('dashboard.recruiter.company')}
+                    </p>
+
+                    <h2>
+                      {t('dashboard.recruiter.manageCompany')}
+                    </h2>
+                  </div>
+
+                  <Link
+                    to="/recruiter/company"
+                    className="btn btn-secondary"
+                  >
+                    {t('dashboard.recruiter.manageCompany')}
+                  </Link>
+                </div>
               </>
             )}
         </section>
