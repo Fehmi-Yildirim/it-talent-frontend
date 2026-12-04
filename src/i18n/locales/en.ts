@@ -780,6 +780,7 @@ export const en = {
         editAccount: 'Edit account',
         saveAccount: 'Save account',
         candidateProfile: 'Candidate profile',
+        backToProfile: 'Back to profile',
         createCandidateProfile: 'Create candidate profile',
         editProfile: 'Edit profile',
         loading: 'Loading candidate profile...',
