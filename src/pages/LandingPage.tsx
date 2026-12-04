@@ -1,15 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
 import type { DemoLoginRole } from '../types/auth'
 import { useTranslation } from '../i18n/useTranslation'
 import { getLocalizedPath } from '../i18n/routing'
-import {
-  getPublicContentPage,
-  type ContentLocale,
-  type PublicContentPage,
-} from '../features/admin/content.api'
-import { PublicCmsContent } from '../components/PublicCmsContent'
 import './LandingPage.css'
 
 function LandingPage() {
@@ -17,34 +11,9 @@ function LandingPage() {
   const { isAuthenticated, demoLogin } = useAuth()
   const navigate = useNavigate()
 
-  const locale: ContentLocale = language === 'en' ? 'en' : 'nl'
-
   const [loadingRole, setLoadingRole] = useState<DemoLoginRole | null>(null)
   const [showDemoLoadingOverlay, setShowDemoLoadingOverlay] = useState(false)
   const [demoLoginError, setDemoLoginError] = useState(false)
-  const [cmsPage, setCmsPage] = useState<PublicContentPage | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-
-    setCmsPage(null)
-
-    getPublicContentPage('home', locale, { trackLoading: false })
-      .then((page) => {
-        if (!cancelled) {
-          setCmsPage(page)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setCmsPage(null)
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [locale])
 
   const handleDemoLogin = async (role: DemoLoginRole) => {
     setLoadingRole(role)
@@ -75,13 +44,9 @@ function LandingPage() {
             {t('landing.eyebrow')}
           </span>
 
-          <h1>
-            {cmsPage?.title ?? t('landing.title')}
-          </h1>
+          <h1>{t('landing.title')}</h1>
 
-          {!cmsPage && (
-            <h2>{t('landing.subtitle')}</h2>
-          )}
+          <h2>{t('landing.subtitle')}</h2>
 
           <p className="landing-hero-description">
             {t('landing.description')}
@@ -109,10 +74,6 @@ function LandingPage() {
           </div>
         </div>
       </section>
-
-      {cmsPage && (
-        <PublicCmsContent content={cmsPage.content} />
-      )}
 
       <section className="landing-audience">
         <article className="landing-card">
