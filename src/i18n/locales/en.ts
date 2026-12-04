@@ -635,13 +635,12 @@ export const en = {
             recentApplications: 'Recent applications',
             latestApplications: 'Your latest applications',
             viewAll: 'View all',
-            noApplications:
-                'You have not submitted any applications yet.',
+            noApplications: 'You have not submitted any applications yet.',
             recentJobs: 'Recent jobs',
             latestOpportunities: 'Latest opportunities',
             browseAll: 'Browse all',
-            noJobs:
-                'No published jobs are currently available.',
+            noJobs: 'No published jobs are currently available.',
+            myCareer: 'My Career',
         },
 
         recruiter: {

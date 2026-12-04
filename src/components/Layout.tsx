@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import {
   Link as RouterLink,
@@ -123,6 +123,7 @@ function Layout() {
   )
 
   const [isRecruitmentMenuOpen, setIsRecruitmentMenuOpen] = useState(false)
+  const [isCareerMenuOpen, setIsCareerMenuOpen] = useState(false)
 
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => window.innerWidth <= 820,
@@ -133,7 +134,6 @@ function Layout() {
   const isRecruiter = user?.role === 'RECRUITER'
 
   const currentPath = getPathWithoutLocale(location.pathname)
-  const previousPath = useRef(currentPath)
 
   const isPublicPage =
     currentPath === '/' ||
@@ -153,27 +153,6 @@ function Layout() {
     }
   }, [location.pathname])
 
-  useEffect(() => {
-    const recruiterRoutes = [
-      '/recruiter/jobs',
-      '/recruiter/matches',
-      '/recruiter/applications',
-    ]
-
-    const wasOnRecruiterPage = recruiterRoutes.some((path) =>
-      previousPath.current.startsWith(path),
-    )
-
-    const isOnRecruiterPage = recruiterRoutes.some((path) =>
-      currentPath.startsWith(path),
-    )
-
-    if (isOnRecruiterPage && !wasOnRecruiterPage) {
-      setIsRecruitmentMenuOpen(true)
-    }
-
-    previousPath.current = currentPath
-  }, [currentPath])
 
   useEffect(() => {
     setIsMobileNavOpen(false)
@@ -492,39 +471,11 @@ function Layout() {
                         {t('common.aboutThisApp')}
                       </NavLink>
 
-                      {isCandidate && (
-                        <>
-                          <NavLink
-                            to="/jobs"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
-                          >
-                            {t('common.findJobs')}
-                          </NavLink>
-
-                          <NavLink
-                            to="/matches"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
-                          >
-                            {t('common.myMatches')}
-                          </NavLink>
-
-                          <NavLink
-                            to="/applications"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
-                          >
-                            {t('common.applications')}
-                          </NavLink>
-                        </>
-                      )}
-
                       {isRecruiter && (
-                        <div className="recruiter-nav__group">
+                        <div className="recruiter-candidate-nav__group">
                           <button
                             type="button"
-                            className="main-nav__link recruiter-nav__trigger"
+                            className="main-nav__link recruiter-candidate-nav__trigger"
                             aria-expanded={isRecruitmentMenuOpen}
                             aria-controls="recruiter-subnav"
                             onClick={() => {
@@ -533,14 +484,14 @@ function Layout() {
                           >
                             {t('dashboard.recruiter.recruitment')}
                             <span
-                              className="recruiter-nav__chevron"
+                              className="recruiter-candidate-nav__chevron"
                               aria-hidden="true"
                             />
                           </button>
 
                           <div
                             id="recruiter-subnav"
-                            className="recruiter-nav__submenu"
+                            className="recruiter-candidate-nav__submenu"
                             hidden={!isRecruitmentMenuOpen}
                           >
                             <NavLink
@@ -563,6 +514,54 @@ function Layout() {
                               to="/recruiter/applications"
                               className={navLinkClass}
                               onClick={() => setIsRecruitmentMenuOpen(false)}
+                            >
+                              {t('common.applications')}
+                            </NavLink>
+                          </div>
+                        </div>
+                      )}{isCandidate && (
+                        <div className="recruiter-candidate-nav__group">
+                          <button
+                            type="button"
+                            className="main-nav__link recruiter-candidate-nav__trigger"
+                            aria-expanded={isCareerMenuOpen}
+                            aria-controls="candidate-subnav"
+                            onClick={() => {
+                              setIsCareerMenuOpen((isOpen) => !isOpen)
+                            }}
+                          >
+                            {t('dashboard.candidate.myCareer')}
+                            <span
+                              className="recruiter-candidate-nav__chevron"
+                              aria-hidden="true"
+                            />
+                          </button>
+
+                          <div
+                            id="candidate-subnav"
+                            className="recruiter-candidate-nav__submenu"
+                            hidden={!isCareerMenuOpen}
+                          >
+                            <NavLink
+                              to="/jobs"
+                              className={navLinkClass}
+                              onClick={() => setIsCareerMenuOpen(false)}
+                            >
+                              {t('common.findJobs')}
+                            </NavLink>
+
+                            <NavLink
+                              to="/matches"
+                              className={navLinkClass}
+                              onClick={() => setIsCareerMenuOpen(false)}
+                            >
+                              {t('common.myMatches')}
+                            </NavLink>
+
+                            <NavLink
+                              to="/applications"
+                              className={navLinkClass}
+                              onClick={() => setIsCareerMenuOpen(false)}
                             >
                               {t('common.applications')}
                             </NavLink>
