@@ -1,6 +1,5 @@
 /* ========================================
    MatchIT – Layout design system
-   Issue #132
    ======================================== */
 
 :root {
@@ -140,6 +139,70 @@
     background: var(--layout-primary-soft);
     color: var(--layout-primary);
     font-weight: 650;
+}
+
+
+/* Recruiter navigation dropdown */
+
+.recruiter-nav__group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.recruiter-nav__trigger {
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.recruiter-nav__trigger[aria-expanded="true"] {
+    background: var(--layout-primary-soft);
+    color: var(--layout-primary);
+}
+
+.recruiter-nav__chevron {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.recruiter-nav__trigger[aria-expanded="true"] .recruiter-nav__chevron {
+    transform: rotate(225deg);
+}
+
+.recruiter-nav__submenu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 220px;
+    padding: 7px;
+    border: 1px solid var(--layout-border);
+    border-radius: 10px;
+    background: var(--layout-surface);
+    box-shadow: var(--layout-shadow);
+}
+
+.recruiter-nav__submenu[hidden] {
+    display: none;
+}
+
+.recruiter-nav__submenu .main-nav__link {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    text-align: left;
 }
 
 /* User and language actions */
@@ -547,6 +610,12 @@
         flex-direction: column;
         align-items: stretch;
         gap: 14px;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-bottom: 16px;
+        width: 100%;
+        min-height: 0;
     }
 
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__links {
@@ -570,6 +639,35 @@
         font-size: 0.92rem;
     }
 
+
+    .app-shell:not(.app-shell--admin) .recruiter-nav__group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .app-shell:not(.app-shell--admin) .recruiter-nav__trigger {
+        justify-content: space-between;
+    }
+
+    .app-shell:not(.app-shell--admin) .recruiter-nav__submenu {
+        position: static;
+        min-width: 0;
+        padding: 4px 0 4px 16px;
+        border: 0;
+        border-left: 2px solid var(--layout-border);
+        border-radius: 0;
+        margin-left: 13px;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .app-shell:not(.app-shell--admin) .recruiter-nav__submenu .main-nav__link {
+        min-height: 40px;
+        padding: 9px 12px;
+    }
+
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__actions {
         display: flex;
         flex: none;
@@ -586,8 +684,16 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
+        gap: 8px;
         width: 100%;
+    }
+
+    .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__account-controls {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        width: auto;
     }
 
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__user {
@@ -596,16 +702,18 @@
     }
 
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__logout {
+        width: auto;
         min-height: 40px;
+        align-self: flex-start;
     }
 
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .language-switcher {
         align-self: flex-start;
-        width: 100%;
+        width: auto;
     }
 
     .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .language-switcher select {
-        width: 100%;
+        width: auto;
         min-height: 40px;
     }
 
@@ -655,14 +763,6 @@
         padding-top: 16px;
         border-top: 1px solid var(--layout-border);
         margin-top: 16px;
-    }
-
-    .admin-sidebar__mobile-actions .language-switcher {
-        width: 100%;
-    }
-
-    .admin-sidebar__mobile-actions .language-switcher select {
-        width: 100%;
     }
 
     .admin-sidebar__mobile-actions .main-nav__user-actions {
@@ -720,10 +820,7 @@
         font-size: 0.84rem;
     }
 
-    .app-shell:not(.app-shell--admin) .main-nav__mobile-panel .main-nav__logout {
-        width: 100%;
-        min-height: 40px;
-    }
+
 
     .app-content {
         width: calc(100% - 28px);
@@ -793,4 +890,31 @@
 
 .app-content>* {
     margin-inline: auto;
+}
+
+/* Language switcher next to logout */
+
+.main-nav__user-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+
+.main-nav__account-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.main-nav__account-controls .language-switcher,
+.main-nav__account-controls .language-switcher select,
+.main-nav__account-controls .main-nav__logout {
+    width: auto;
+}
+
+.main-nav__account-controls .main-nav__logout {
+    white-space: nowrap;
 }
