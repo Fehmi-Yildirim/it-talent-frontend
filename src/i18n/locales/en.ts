@@ -646,6 +646,7 @@ export const en = {
 
         recruiter: {
             dashboardLabel: 'Recruiter dashboard',
+            recruitment: 'Recruitment',
             company: 'Company',
             noCompany: 'No company',
             manageCompany: 'Manage company',

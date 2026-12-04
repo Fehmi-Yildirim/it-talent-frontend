@@ -647,140 +647,83 @@ export const nl: DeepString<typeof en> = {
 
     dashboard: {
         jobIdMissing: 'Vacature-ID ontbreekt',
-        loading:
-            'Dashboard laden...',
-        unavailable:
-            'Dashboard niet beschikbaar',
-        loadError:
-            'Dashboard kan niet worden geladen. Probeer het opnieuw.',
-        retry:
-            'Opnieuw proberen',
-
-        title:
-            'Dashboard',
-        eyebrow:
-            'MatchIT Dashboard',
-        welcomeBack:
-            'Welkom terug',
-        viewProfile:
-            'Profiel bekijken',
+        loading: 'Dashboard laden...',
+        unavailable: 'Dashboard niet beschikbaar',
+        loadError: 'Dashboard kan niet worden geladen. Probeer het opnieuw.',
+        retry: 'Opnieuw proberen',
+        title: 'Dashboard',
+        eyebrow: 'MatchIT Dashboard',
+        welcomeBack: 'Welkom terug',
+        viewProfile: 'Profiel bekijken',
 
         candidate: {
-            dashboardLabel:
-                'Kandidaatdashboard',
-            complete:
-                'volledig',
-            editProfile:
-                'Profiel bewerken',
-            applications:
-                'Sollicitaties',
-            totalApplications:
-                'Totaal aantal sollicitaties',
-            viewApplications:
-                'Sollicitaties bekijken',
-            availableJobs:
-                'Beschikbare vacatures',
-            recommended:
-                'aanbevolen',
-            browseJobs:
-                'Vacatures bekijken',
-            skills:
-                'Vaardigheden',
-            skillsInProfile:
-                'Vaardigheden in je profiel',
-            manageProfile:
-                'Profiel beheren',
-            applicationOverview:
-                'Overzicht sollicitaties',
-            applicationsByStatus:
-                'Sollicitaties per status',
-            recentApplications:
-                'Recente sollicitaties',
-            latestApplications:
-                'Je laatste sollicitaties',
-            viewAll:
-                'Alles bekijken',
-            noApplications:
-                'Je hebt nog geen sollicitaties ingediend.',
-            recentJobs:
-                'Recente vacatures',
-            latestOpportunities:
-                'Laatste kansen',
-            browseAll:
-                'Alles bekijken',
-            noJobs:
-                'Er zijn momenteel geen gepubliceerde vacatures beschikbaar.',
+            dashboardLabel: 'Kandidaatdashboard',
+            complete: 'volledig',
+            editProfile: 'Profiel bewerken',
+            applications: 'Sollicitaties',
+            totalApplications: 'Totaal aantal sollicitaties',
+            viewApplications: 'Sollicitaties bekijken',
+            availableJobs: 'Beschikbare vacatures',
+            recommended: 'aanbevolen',
+            browseJobs: 'Vacatures bekijken',
+            skills: 'Vaardigheden',
+            skillsInProfile: 'Vaardigheden in je profiel',
+            manageProfile: 'Profiel beheren',
+            applicationOverview: 'Overzicht sollicitaties',
+            applicationsByStatus: 'Sollicitaties per status',
+            recentApplications: 'Recente sollicitaties',
+            latestApplications: 'Je laatste sollicitaties',
+            viewAll: 'Alles bekijken',
+            noApplications: 'Je hebt nog geen sollicitaties ingediend.',
+            recentJobs: 'Recente vacatures',
+            latestOpportunities: 'Laatste kansen',
+            browseAll: 'Alles bekijken',
+            noJobs: 'Er zijn momenteel geen gepubliceerde vacatures beschikbaar.',
         },
 
         recruiter: {
-            dashboardLabel:
-                'Recruiterdashboard',
-            company:
-                'Bedrijf',
-            noCompany:
-                'Geen bedrijf',
-            manageCompany:
-                'Bedrijf beheren',
-            jobs:
-                'Vacatures',
-            manageJobs:
-                'Vacatures beheren',
-            applications:
-                'Sollicitaties',
-            totalApplications:
-                'Totaal aantal sollicitaties',
-            viewApplications:
-                'Sollicitaties bekijken',
-            editProfile:
-                'Profiel bewerken',
-            applicationOverview:
-                'Overzicht sollicitaties',
-            applicationsByStatus:
-                'Sollicitaties per status',
-            recentApplications:
-                'Recente sollicitaties',
-            latestCandidates:
-                'Laatste kandidaten',
-            noApplications:
-                'Er zijn nog geen sollicitaties ontvangen.',
-            recentJobs:
-                'Recente vacatures',
-            latestVacancies:
-                'Laatste vacatures',
-            noJobs:
-                'Er zijn nog geen vacatures aangemaakt.',
-            viewAll:
-                'Alles bekijken',
+            dashboardLabel: 'Recruiterdashboard',
+            recruitment: 'Werving & selectie',
+            company: 'Bedrijf',
+            noCompany: 'Geen bedrijf',
+            manageCompany: 'Bedrijf beheren',
+            jobs: 'Vacatures',
+            manageJobs: 'Vacatures beheren',
+            applications: 'Sollicitaties',
+            totalApplications: 'Totaal aantal sollicitaties',
+            viewApplications: 'Sollicitaties bekijken',
+            editProfile: 'Profiel bewerken',
+            applicationOverview: 'Overzicht sollicitaties',
+            applicationsByStatus: 'Sollicitaties per status',
+            recentApplications: 'Recente sollicitaties',
+            latestCandidates: 'Laatste kandidaten',
+            noApplications: 'Er zijn nog geen sollicitaties ontvangen.',
+            recentJobs: 'Recente vacatures',
+            latestVacancies: 'Laatste vacatures',
+            noJobs: 'Er zijn nog geen vacatures aangemaakt.',
+            viewAll: 'Alles bekijken',
         },
 
         admin: {
-            administration:
-                'Administratie',
-            tools:
-                'Admin-tools',
-            description:
-                'Beheer gebruikers en platformadministratie.',
-            manageUsers:
-                'Gebruikers beheren',
-            manageSkills:
-                'Skills beheren',
+            administration: 'Administratie',
+            tools: 'Admin-tools',
+            description: 'Beheer gebruikers en platformadministratie.',
+            manageUsers: 'Gebruikers beheren',
+            manageSkills: 'Skills beheren',
             pages: "Pagina's",
             allPages: "Alle pagina's",
             newPage: "Nieuwe pagina",
         },
 
         account: {
-            account:
-                'Account',
-            yourAccount:
-                'Jouw account',
+            account: 'Account',
+            yourAccount: 'Jouw account',
         },
     },
 
     demo: {
         readOnlyTitle: 'Demomodus: deze pagina is alleen-lezen.',
-        readOnlyDescription:
-            'Demo-accounts kunnen deze informatie bekijken, maar niets wijzigen.',
+        readOnlyDescription: 'Demo-accounts kunnen deze informatie bekijken, maar niets wijzigen.',
         profileEditDisabled: 'Het bewerken van het profiel is uitgeschakeld in de demomodus.',
         companyCreateDisabled: 'Het aanmaken van een bedrijf is uitgeschakeld in de demomodus.',
         companySaveDisabled: 'Opslaan is uitgeschakeld in de demomodus.',
@@ -793,8 +736,7 @@ export const nl: DeepString<typeof en> = {
         jobCloseDisabled: 'Sluiten is uitgeschakeld in de demomodus.',
         jobResumeDisabled: 'Hervatten is uitgeschakeld in de demomodus.',
         jobReopenDisabled: 'Opnieuw openen is uitgeschakeld in de demomodus.',
-        jobRequirementsDisabled:
-            'Het beheren van vereisten is uitgeschakeld in de demomodus.',
+        jobRequirementsDisabled: 'Het beheren van vereisten is uitgeschakeld in de demomodus.',
         jobSaveDisabled: 'Opslaan is uitgeschakeld in de demomodus.',
         noSkillsAvailable: 'Geen vaardigheden beschikbaar.',
     },
@@ -832,24 +774,18 @@ export const nl: DeepString<typeof en> = {
     },
 
     landing: {
-        title:
-            'MatchIT',
-        eyebrow:
-            'MatchIT Platform',
-        subtitle:
-            'Verbind talent met de juiste IT-kansen.',
+        title: 'MatchIT',
+        eyebrow: 'MatchIT Platform',
+        subtitle: 'Verbind talent met de juiste IT-kansen.',
         description:
             'MatchIT helpt kandidaten en recruiters met elkaar te verbinden via een gericht platform voor de IT-arbeidsmarkt.',
-        goToDashboard:
-            'Ga naar dashboard',
-        getStarted:
-            'Aan de slag',
+        goToDashboard: 'Ga naar dashboard',
+        getStarted: 'Aan de slag',
         demoLoading: 'Demo-account openen...',
         demoLoginError: 'Demo-toegang is momenteel niet beschikbaar. Probeer het later opnieuw.',
         demoStartup: {
             title: 'Je demo wordt opgestart',
-            description:
-                'We bereiden je demo-omgeving voor. Een ogenblik geduld...',
+            description: 'We bereiden je demo-omgeving voor. Een ogenblik geduld...',
             render: {
                 name: 'Render',
                 description: 'Verbinding maken met de backend',

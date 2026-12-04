@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import type { ComponentProps } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import {
   Link as RouterLink,
   NavLink as RouterNavLink,
@@ -72,12 +72,14 @@ type UserActionsProps = {
   user: AuthUser
   onLogout: () => void
   logoutLabel: string
+  languageSwitcher: ReactNode
 }
 
 function UserActions({
   user,
   onLogout,
   logoutLabel,
+  languageSwitcher,
 }: UserActionsProps) {
   return (
     <div className="main-nav__user-actions">
@@ -89,13 +91,17 @@ function UserActions({
         )}
       </span>
 
-      <button
-        className="main-nav__logout"
-        type="button"
-        onClick={onLogout}
-      >
-        {logoutLabel}
-      </button>
+      <div className="main-nav__account-controls">
+        {languageSwitcher}
+
+        <button
+          className="main-nav__logout"
+          type="button"
+          onClick={onLogout}
+        >
+          {logoutLabel}
+        </button>
+      </div>
     </div>
   )
 }
@@ -108,12 +114,16 @@ function Layout() {
 
   const [isAdminNavOpen, setIsAdminNavOpen] = useState(false)
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
+
   const [isPagesMenuOpen, setIsPagesMenuOpen] = useState(
     () =>
       getPathWithoutLocale(location.pathname).startsWith(
         '/admin/content',
       ),
   )
+
+  const [isRecruitmentMenuOpen, setIsRecruitmentMenuOpen] = useState(false)
+
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => window.innerWidth <= 820,
   )
@@ -123,6 +133,7 @@ function Layout() {
   const isRecruiter = user?.role === 'RECRUITER'
 
   const currentPath = getPathWithoutLocale(location.pathname)
+  const previousPath = useRef(currentPath)
 
   const isPublicPage =
     currentPath === '/' ||
@@ -140,6 +151,32 @@ function Layout() {
     ) {
       setIsPagesMenuOpen(true)
     }
+  }, [location.pathname])
+
+  useEffect(() => {
+    const recruiterRoutes = [
+      '/recruiter/jobs',
+      '/recruiter/matches',
+      '/recruiter/applications',
+    ]
+
+    const wasOnRecruiterPage = recruiterRoutes.some((path) =>
+      previousPath.current.startsWith(path),
+    )
+
+    const isOnRecruiterPage = recruiterRoutes.some((path) =>
+      currentPath.startsWith(path),
+    )
+
+    if (isOnRecruiterPage && !wasOnRecruiterPage) {
+      setIsRecruitmentMenuOpen(true)
+    }
+
+    previousPath.current = currentPath
+  }, [currentPath])
+
+  useEffect(() => {
+    setIsMobileNavOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
@@ -222,6 +259,7 @@ function Layout() {
       user={user}
       onLogout={handleLogout}
       logoutLabel={t('common.logout')}
+      languageSwitcher={languageSwitcher}
     />
   )
 
@@ -353,13 +391,12 @@ function Layout() {
               </NavLink>
             </div>
 
-            <div className="admin-sidebar__mobile-actions">
-              {languageSwitcher}
-              {accountLinks(closeAdminNav)}
-              {userActions}
-            </div>
           </aside>
 
+          <div className="admin-sidebar__mobile-actions">
+            {accountLinks(closeAdminNav)}
+            {userActions}
+          </div>
           {isAdminNavOpen && (
             <button
               className="admin-sidebar__overlay"
@@ -385,10 +422,10 @@ function Layout() {
               </button>
 
               <div className="admin-topbar__right">
-                {languageSwitcher}
                 {accountLinks()}
                 {userActions}
               </div>
+
             </header>
 
             <main id="main-content" className="app-content">
@@ -484,36 +521,57 @@ function Layout() {
                       )}
 
                       {isRecruiter && (
-                        <>
-                          <NavLink
-                            to="/recruiter/jobs"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
+                        <div className="recruiter-nav__group">
+                          <button
+                            type="button"
+                            className="main-nav__link recruiter-nav__trigger"
+                            aria-expanded={isRecruitmentMenuOpen}
+                            aria-controls="recruiter-subnav"
+                            onClick={() => {
+                              setIsRecruitmentMenuOpen((isOpen) => !isOpen)
+                            }}
                           >
-                            {t('dashboard.recruiter.jobs')}
-                          </NavLink>
+                            {t('dashboard.recruiter.recruitment')}
+                            <span
+                              className="recruiter-nav__chevron"
+                              aria-hidden="true"
+                            />
+                          </button>
 
-                          <NavLink
-                            to="/recruiter/matches"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
+                          <div
+                            id="recruiter-subnav"
+                            className="recruiter-nav__submenu"
+                            hidden={!isRecruitmentMenuOpen}
                           >
-                            {t('common.myMatches')}
-                          </NavLink>
+                            <NavLink
+                              to="/recruiter/jobs"
+                              className={navLinkClass}
+                              onClick={() => setIsRecruitmentMenuOpen(false)}
+                            >
+                              {t('dashboard.recruiter.jobs')}
+                            </NavLink>
 
-                          <NavLink
-                            to="/recruiter/applications"
-                            className={navLinkClass}
-                            onClick={closeMobileNav}
-                          >
-                            {t('common.applications')}
-                          </NavLink>
-                        </>
+                            <NavLink
+                              to="/recruiter/matches"
+                              className={navLinkClass}
+                              onClick={() => setIsRecruitmentMenuOpen(false)}
+                            >
+                              {t('common.myMatches')}
+                            </NavLink>
+
+                            <NavLink
+                              to="/recruiter/applications"
+                              className={navLinkClass}
+                              onClick={() => setIsRecruitmentMenuOpen(false)}
+                            >
+                              {t('common.applications')}
+                            </NavLink>
+                          </div>
+                        </div>
                       )}
                     </div>
 
                     <div className="main-nav__actions">
-                      {languageSwitcher}
                       {accountLinks(closeMobileNav)}
                       {userActions}
                     </div>
