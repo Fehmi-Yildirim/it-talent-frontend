@@ -679,6 +679,7 @@ export const nl: DeepString<typeof en> = {
             latestOpportunities: 'Laatste kansen',
             browseAll: 'Alles bekijken',
             noJobs: 'Er zijn momenteel geen gepubliceerde vacatures beschikbaar.',
+            myCareer: 'Mijn carrière',
         },
 
         recruiter: {
