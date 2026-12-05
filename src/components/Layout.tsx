@@ -73,6 +73,10 @@ type UserActionsProps = {
   onLogout: () => void
   logoutLabel: string
   languageSwitcher: ReactNode
+  isUserMenuOpen: boolean
+  setIsUserMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
+  profileLabel: string
+  onProfileClick: () => void
 }
 
 function UserActions({
@@ -80,16 +84,46 @@ function UserActions({
   onLogout,
   logoutLabel,
   languageSwitcher,
+  isUserMenuOpen,
+  setIsUserMenuOpen,
+  profileLabel,
+  onProfileClick,
 }: UserActionsProps) {
   return (
     <div className="main-nav__user-actions">
-      <span className="main-nav__user">
-        <span aria-hidden="true">👤</span>
-        {user?.firstName} {user?.lastName}
-        {user?.isDemo && (
-          <span className="demo-badge">DEMO</span>
-        )}
-      </span>
+      <div className="main-nav__user-menu">
+        <button
+          type="button"
+          className="main-nav__user main-nav__user-trigger"
+          aria-expanded={isUserMenuOpen}
+          aria-controls="user-account-submenu"
+          onClick={() => setIsUserMenuOpen((isOpen) => !isOpen)}
+        >
+          <span className="main-nav__avatar" aria-hidden="true">👤</span>
+          {user?.firstName} {user?.lastName}
+          {user?.isDemo && (
+            <span className="demo-badge">DEMO</span>
+          )}
+          <span
+            className="recruiter-candidate-nav__chevron"
+            aria-hidden="true"
+          />
+        </button>
+
+        <div
+          id="user-account-submenu"
+          className="recruiter-candidate-nav__submenu"
+          hidden={!isUserMenuOpen}
+        >
+          <NavLink
+            to="/profile"
+            className="main-nav__link"
+            onClick={onProfileClick}
+          >
+            {profileLabel}
+          </NavLink>
+        </div>
+      </div>
 
       <div className="main-nav__account-controls">
         {languageSwitcher}
@@ -124,6 +158,7 @@ function Layout() {
 
   const [isRecruitmentMenuOpen, setIsRecruitmentMenuOpen] = useState(false)
   const [isCareerMenuOpen, setIsCareerMenuOpen] = useState(false)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
 
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => window.innerWidth <= 820,
@@ -239,27 +274,21 @@ function Layout() {
       onLogout={handleLogout}
       logoutLabel={t('common.logout')}
       languageSwitcher={languageSwitcher}
+      isUserMenuOpen={isUserMenuOpen}
+      setIsUserMenuOpen={setIsUserMenuOpen}
+      profileLabel={t('common.profile')}
+      onProfileClick={() => setIsUserMenuOpen(false)}
     />
   )
 
   const accountLinks = (onNavigate?: () => void) => (
-    <>
-      <NavLink
-        to="/dashboard"
-        className={navLinkClass}
-        onClick={onNavigate}
-      >
-        {t('common.dashboard')}
-      </NavLink>
-
-      <NavLink
-        to="/profile"
-        className={navLinkClass}
-        onClick={onNavigate}
-      >
-        {t('common.profile')}
-      </NavLink>
-    </>
+    <NavLink
+      to="/dashboard"
+      className={navLinkClass}
+      onClick={onNavigate}
+    >
+      {t('common.dashboard')}
+    </NavLink>
   )
 
   return (

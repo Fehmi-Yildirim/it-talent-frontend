@@ -48,7 +48,8 @@ describe('Layout', () => {
     vi.clearAllMocks()
   })
 
-  it('shows authenticated navigation when the user is authenticated', () => {
+  it('shows authenticated navigation when the user is authenticated', async () => {
+    const user = userEvent.setup()
     mockedUseAuth.mockReturnValue({
       user: candidateUser,
       accessToken: 'test-token',
@@ -64,6 +65,14 @@ describe('Layout', () => {
 
     expect(screen.getByRole('link', { name: 'MatchIT' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Dashboard' })).toBeInTheDocument()
+    const profileMenuButton = screen.getByRole('button', {
+      name: /Test User/,
+    })
+
+    expect(profileMenuButton).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(profileMenuButton)
+
     expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument()
 
